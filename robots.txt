@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nickolesjones.github.io/escalade-esv-wiring-2005/sitemap.xml
