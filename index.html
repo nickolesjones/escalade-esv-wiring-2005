@@ -114,6 +114,27 @@ h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:30px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><style>#dg{transform-origin:0 0}#dg{will-change:transform}</style>
+
+
+<title>2005 Escalade Wiring Diagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: shop-floor service manual, plain and exact.
+   IDEA: one giant GM schematic sheet laid on a grey bench mat, fuse boxes across the top.
+   PICTURE: the whole truck: four real fuse boxes feeding every system, numbered wires, lettered parts.
+   COLOUR and TYPE: grey board so black and white wires both read; Barlow / Barlow Condensed.
+   LAYOUT: controls, pan/zoom sheet, then wire table, fuse boxes, components, connector end views. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#121417);--ink:light-dark(#15171a,#e7e9ec);--mut:light-dark(#5b616a,#9aa1ab);--line:light-dark(#d5d9de,#2a2e34);--card:light-dark(#fff,#1a1d21);--acc:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:30px}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><style>#dg{transform-origin:0 0}#dg{will-change:transform}</style>
 </head><body>
 
 <style>
@@ -1200,6 +1221,39 @@ TPL.gmbody=c=>{const B=GMBODY[c.k];let x=0,y=0,rowH=0,W=0,H=0,svg='',cav=[],lab=
   if(c.k==='fl')c.s='GM 10383321 flasher module · 10-pin plug (pin layout not in GM 2005 data)';
   if(c.k==='lfm'||c.k==='rfm')c.s='Power/heated mirror · 8-cavity plug, 5 wires used (GM 88986366 type)'})}
 
+
+/* ===== GMT800 fills: outside mirrors, flasher, starter, defogger (GM 2005 ESV schematics) ===== */
+{const K=k=>byKey[k];
+ /* outside mirrors: every wire between the door module and the mirror (GM Outside Rearview Mirror, Exterior Lights and Courtesy Lamp schematics) */
+ const MIR={ddm:['lfm','lm',[
+   ['Mirror heater','OG','p','C4-2'],['Mirror ground','BK','g','C3-3'],['Horizontal position signal','RD','s','C4-3'],['Position sensor 5 V reference','D-GN','p','C4-4'],
+   ['Position sensor low reference','PU','g','C3-4'],['Vertical position signal','D-BU','s','C4-5'],['Mirror right motor','L-BU','p','C4-8'],['Mirror motor common','YE','p','C4-7'],
+   ['Mirror down motor','L-GN','p','C4-9'],['Fold retract','L-BU','p','C4-6'],['Fold extend','YE','p','C4-1'],['Electrochromic dimming (+)','GY','s','C3-7'],['Electrochromic dimming (-)','PK','s','C3-8'],
+   ['Turn signal arrow supply','GY/BK','p','C3-2'],['Turn signal arrow ground','BN/WH','g','C3-1'],['Puddle lamp supply','OG/BK','p','C3-6'],['Puddle lamp ground','BK','g','C3-9']]],
+  pdm:['rfm','rm',[
+   ['Mirror heater','OG','p','C3-7'],['Mirror ground','BK','g','C3-8'],['Horizontal position signal','D-BU','s','C4-4'],['Position sensor 5 V reference','D-GN','p','C4-1'],
+   ['Position sensor low reference','PU','g','C4-3'],['Vertical position signal','RD','s','C4-2'],['Mirror right motor','RD/WH','p','C3-1'],['Mirror motor common','WH','p','C3-2'],
+   ['Mirror down motor','PU/WH','p','C3-6'],['Fold extend','YE','p','C3-3'],['Fold retract','L-BU','p','C3-4'],
+   ['Turn signal arrow supply','GY/BK','p','C3-10'],['Turn signal arrow ground','BN/WH','g','C4-5'],['Puddle lamp supply','OG/BK','p','C3-5'],['Puddle lamp ground','BK','g','C3-9']]]};
+ Object.entries(MIR).forEach(([mk,[rk,pre,L]])=>{const m=K(mk),r=K(rk);if(!m||!r)return;
+  const keep=m.p.filter(q=>!/^Mirror /.test(q[1]));const mp=[],rp=[];
+  L.forEach(([lab,col,t,cav],i)=>{const lk=pre+'x'+i;mp.push(['L',lab,lk,col,'',t,cav]);rp.push(['L',lab+' (door module '+cav+')',lk,col,'',t,String(i+1)])});
+  m.p=keep.concat(mp);if(GMBODY[mk])GMBODY[mk].p=m.p;r.p=rp;r.c=[rp.length,2];
+  r.s=(mk==='ddm'?'Driver':'Passenger')+' power/heated/folding mirror · '+rp.length+' wires from the door module (mirror-side pin order not in GM data)';r.cnt=rp.length+' wires'});
+ /* turn/hazard flasher: plugs straight into the I/P fuse block (GM Exterior Lights schematic) */
+ const fl=K('fl');if(fl){fl.p=[['p','Battery feed (FLASH 25A fuse)','I:FLASH','—','',null,'K'],['g','Ground','I/P LH','BK/WH','1851',null,'E'],
+   ['L','Hazard switch signal','fl1','WH','111','s','G'],['L','Left turn switch signal','fl2','D-GN','1428','s','F'],['L','Right turn switch signal','fl3','L-GN','1427','s','A'],
+   ['R','Left turn output to LT TURN fuse','I:LT TRN','L-BU','2114','p','H'],['R','Right turn output to RT TURN fuse','I:RT TRN','D-BU','2115','p','J'],
+   ['R','Left trailer stop/turn output','I:LT TRLR ST/TRN','—','','p','C'],['R','Right trailer stop/turn output','I:RT TRLR ST/TRN','—','','p','D']];
+  GMBODY.fl={p:fl.p,parts:[['','GM 10383321 flasher · blades plug into I/P fuse block',['A','C','D','E','F','G','H','J','K'],[['A','C','D','E','F'],['G','H','J','K']],'mp']]};
+  fl.cnt='9 blades';fl.s='Plugs into the I/P fuse block · 9 blades, cavity letters per GM (blade arrangement not published)'}
+ const mf=K('mfs');if(mf)mf.p.forEach(q=>{if(q[4]==='1428'){q[0]='L';q[1]='Left turn signal to flasher F';q[2]='fl2';q[5]='s'}if(q[4]==='1427'){q[0]='L';q[1]='Right turn signal to flasher A';q[2]='fl3';q[5]='s'}});
+ /* starter (GM Starting and Charging schematic) */
+ const st=K('str');if(st){st.p.forEach(q=>{if(/^B\+/.test(q[1])){q[1]='B terminal · battery cable (32 mm²)';q[3]='BK';q[4]='1';q[6]='B'}if(/^S /.test(q[1])){q[1]='S terminal · crank (3 mm², from STARTER relay, fuse block C2 D11)';q[3]='PU';q[4]='6';q[6]='S'}});
+  st.s='Bottom of block · B stud (cable from battery junction block) + S stud · case grounds through the block'}
+ /* rear defogger grid (GM Defogger schematic + GMT800 grid end view: 1-way Metri-Pack 630, 12092133) */
+ const dg=K('defg');if(dg){dg.p.forEach(q=>{if(q[0]==='p'){q[1]='Grid feed · from REAR DEFOGGER relay (relay block I/P C10-L)';q[3]='PU';q[4]='293';q[6]='C1-A'}if(q[0]==='g'){q[3]='BK';q[4]='1450';q[6]='C2-A'}});
+  dg.cnt='2 one-way plugs';dg.s='Liftgate glass · two 1-way Metri-Pack 630 tabs (12092133)'}}
 /* ===== grounds: every ground wire runs to its real GM ground point (GM 2005 ESV ground distribution schematics) ===== */
 const GLOC={G100:'Lower left of radiator support, with the negative battery cable',G102:'Engine, next to the ECT sensor (front of driver head)',G103:'Lower left rear of engine, by bank 1 sensor 1 O2',
  G104:'Lower left rear of engine, by the oil pressure sensor',G110:'Left frame rail at the front body mount',G115:'Left front of engine bay, by the underhood fuse block',
@@ -1403,7 +1457,7 @@ const INL=[
  ['UEC C2','D11',w=>w.src==='U:R2'&&/S terminal/.test(w.to)],['UEC C2','D12',w=>/C1-39\b/.test(w.from)],['UEC C2','E11',w=>/C1-75\b/.test(w.to)],['UEC C2','F3',w=>/C2-59\b/.test(w.to)],['UEC C2','F11',w=>/Park\/neutral start/.test(w.from)],
  ['UEC C2','C12',w=>/C1-33\b/.test(w.from+w.to)],['UEC C2','D5',w=>/Fan block feed/.test(w.to)],
  ['L DOOR C4','?',w=>/Driver door module/.test(w.to)&&w.t==='p'],
- ['BODY C3','?',w=>w.t==='p'&&!/TAC/.test(w.to)&&/^(I:VEH STOP|I:VEH CHMSL|I:LT TRLR ST\/TRN|I:RT TRLR ST\/TRN|I:AUX PWR 2|I:R1|I:R2)$/.test(w.src||'')||w.src==='I:CB LT DOORS'&&/LR window/.test(w.to)]];
+ ['BODY C3','?',w=>w.t==='p'&&!/TAC|flasher/.test(w.to)&&/^(I:VEH STOP|I:VEH CHMSL|I:LT TRLR ST\/TRN|I:RT TRLR ST\/TRN|I:AUX PWR 2|I:R1|I:R2)$/.test(w.src||'')||w.src==='I:CB LT DOORS'&&/LR window/.test(w.to)]];
 const INLNAME={'C100':'C100 · I/P harness to engine harness, bolted bulkhead at the firewall','C152':'C152 · chassis harness to engine harness','UEC C2':'Underhood fuse block C2 · engine harness (72-way)','L DOOR C4':'I/P fuse block C4 · L DOOR 12-way black','BODY C3':'I/P fuse block C3 · BODY 12-way brown'};
 W.forEach(w=>{INL.forEach(([cn,cv,f])=>{try{if(f(w)){(w.inl=w.inl||[]).push([cn,cv])}}catch(_){}})});
 {const CKI={};INLPD.filter(it=>false).forEach(it=>it.pins.forEach(p=>{if(p[2]&&p[2]!=='--'&&p[2]!=='550')(CKI[p[2]]=CKI[p[2]]||[]).push([it.name,p[0]])}));
