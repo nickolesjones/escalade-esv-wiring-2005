@@ -93,6 +93,27 @@ h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:30px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><style>#dg{transform-origin:0 0}#dg{will-change:transform}</style>
+
+
+<title>2005 Escalade Wiring Diagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: shop-floor service manual, plain and exact.
+   IDEA: one giant GM schematic sheet laid on a grey bench mat, fuse boxes across the top.
+   PICTURE: the whole truck: four real fuse boxes feeding every system, numbered wires, lettered parts.
+   COLOUR and TYPE: grey board so black and white wires both read; Barlow / Barlow Condensed.
+   LAYOUT: controls, pan/zoom sheet, then wire table, fuse boxes, components, connector end views. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#121417);--ink:light-dark(#15171a,#e7e9ec);--mut:light-dark(#5b616a,#9aa1ab);--line:light-dark(#d5d9de,#2a2e34);--card:light-dark(#fff,#1a1d21);--acc:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:30px}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><style>#dg{transform-origin:0 0}#dg{will-change:transform}</style>
 </head><body>
 
 <style>
@@ -1140,6 +1161,15 @@ TPL.gmbody=c=>{const B=GMBODY[c.k];let x=0,y=0,rowH=0,W=0,H=0,svg='',cav=[],lab=
   svg+=`<g transform="translate(${x},${y})">${f.svg}</g>`;f.cav.forEach(([a,b])=>cav.push([a+x,b+y]));f.lab.forEach(l=>lab.push(code?code+'-'+l:l));x+=f.W+10;W=Math.max(W,x-10);rowH=Math.max(rowH,f.H);H=y+rowH;cs=Math.min(cs,f.cs)});
  return {W,H,cw:cs,ch:cs,cav,lab,svg,name:'gmbody',plugsInfo:B.parts.map(([code,part,labs,lay])=>({code,col:HCOL[hcolOf(part)],n:lay?lay.flat().length:labs.length}))}};
 {const _t2=tplOf;tplOf=c=>GMBODY[c.k]?TPL.gmbody(c):_t2(c)}
+{const _t3=tplOf;tplOf=c=>{if(!c.gnd)return _t3(c);const n=c.p.length,pitch=16,W=Math.max(120,n*pitch+60),H=96,cx=W/2,cav=[],lab=[];
+ for(let i=0;i<n;i++){cav.push([cx+(i-(n-1)/2)*pitch,30]);lab.push(String(i+1))}
+ let svg=`<rect x="6" y="44" width="${W-12}" height="16" rx="3" fill="#8e949b" stroke="#000"/><rect x="6" y="44" width="${W-12}" height="16" rx="3" fill="url(#gSheen)"/>`;
+ svg+=`<rect x="${cx-7}" y="20" width="14" height="30" rx="2" fill="url(#gTin)" stroke="#000"/>`+[0,1,2,3].map(k=>`<line x1="${cx-7}" y1="${24+k*6}" x2="${cx+7}" y2="${26+k*6}" stroke="#555" stroke-width=".8"/>`).join('');
+ cav.forEach(([x,y])=>{svg+=`<path d="M${x} ${y-8} L${x} ${y+4} Q${x} ${y+12} ${cx+(x-cx)*.3} ${y+12}" fill="none" stroke="#b87333" stroke-width="3"/><circle cx="${x}" cy="${y-2}" r="4" fill="#c9a24a" stroke="#000" stroke-width=".7"/>`});
+ svg+=`<circle cx="${cx}" cy="40" r="11" fill="none" stroke="#c9a24a" stroke-width="5"/><circle cx="${cx}" cy="40" r="11" fill="none" stroke="#000" stroke-width=".6"/><rect x="${cx-12}" y="34" width="24" height="7" rx="2" fill="#6b7178" stroke="#000"/>`;
+ svg+=`<line x1="${cx}" y1="60" x2="${cx}" y2="70" stroke="#111" stroke-width="2"/><line x1="${cx-14}" y1="70" x2="${cx+14}" y2="70" stroke="#111" stroke-width="2.4"/><line x1="${cx-9}" y1="76" x2="${cx+9}" y2="76" stroke="#111" stroke-width="2.2"/><line x1="${cx-4}" y1="82" x2="${cx+4}" y2="82" stroke="#111" stroke-width="2"/>`;
+ svg+=`<text x="${cx}" y="94" font-size="10" font-weight="800" text-anchor="middle" fill="#111">${c.gnd}</text>`;
+ return {W,H,cw:8,ch:8,cav,lab,svg,name:'gnd'}}}
 [...ENG_L,...ENG_R,...COLS.flatMap(col=>col.c)].forEach(c=>{const B=GMBODY[c.k];if(!B)return;if(B.n)c.n=B.n;c.p=B.p.map(p=>p.map(x=>x===null?undefined:x));
  const pn=B.parts.map(([code,part])=>(code?code+' ':'')+part.replace(/^(\d[\w-]*) (\d+)-Way F? ?/,'$1 $2-way ')).join(' · ');c.s=c.s.split(' · ')[0]+' · '+pn;if(c.k==='pos')c.s+=' · alt: some Z55 builds use an oval GT150 3-way (ACDelco lists both for 2005 ESV)';
  const n=B.parts.reduce((a,[,,l])=>a+l.length,0);c.cnt=B.parts.length>1?B.parts.length+' plugs · '+n+' cavities':n+'-way';c.c=['trl','stud'].includes((c.c||[])[2])?[n]:[n].concat((c.c||[]).slice(1))});
@@ -1169,6 +1199,26 @@ TPL.gmbody=c=>{const B=GMBODY[c.k];let x=0,y=0,rowH=0,W=0,H=0,svg='',cav=[],lab=
    GMBODY.rhe={p:c.p,parts:[['C328',pt,['A','B','C','D'],lay,'mp'],['C389',pt,['A','B','C','D'],lay,'mp']]};c.s='Rear seat heater element plugs C328 (left) / C389 (right) · 12047785 4-way Metri-Pack 150 (BK)'}
   if(c.k==='fl')c.s='GM 10383321 flasher module · 10-pin plug (pin layout not in GM 2005 data)';
   if(c.k==='lfm'||c.k==='rfm')c.s='Power/heated mirror · 8-cavity plug, 5 wires used (GM 88986366 type)'})}
+
+/* ===== grounds: every ground wire runs to its real GM ground point (GM 2005 ESV ground distribution schematics) ===== */
+const GLOC={G100:'Lower left of radiator support, with the negative battery cable',G102:'Engine, next to the ECT sensor (front of driver head)',G103:'Lower left rear of engine, by bank 1 sensor 1 O2',
+ G104:'Lower left rear of engine, by the oil pressure sensor',G110:'Left frame rail at the front body mount',G115:'Left front of engine bay, by the underhood fuse block',
+ G200:'Right upper instrument panel, ground stud behind the HVAC module',G203:'Upper left of the dash at the A-pillar (through the I/P relay block ground bus)',
+ G304:'Under the front seats',G305:'Left B-pillar',G306:'Right B-pillar',G401:'Rear frame, by the rear lamp junction block',G410:'Right rear of the cargo area (splice pack SP410)'};
+{const FIXCK={btsi:'1050',hlh:'550',trl:'1750',cru:'1851',fl:'1851',rbl:'1450',apo:'1050',cpo:'1450',urpa:'1450',defg:'1450'};
+ const gOf=(c,ck)=>({'150':'G100','451':'G103','2150':'G110','250':'G115','1050':'G200','1851':'G203','1850':'G203','2351':'G304','1150':'G305','1250':'G306','1750':'G401','1450':'G410'})[ck]||(ck==='550'?(/^c14[89]$/.test(c.k)?'G102':'G104'):null);
+ const zones=[ENG_L,ENG_R,...COLS.map(col=>col.c)];
+ zones.forEach(arr=>{const cards={};
+  arr.slice().forEach(c=>{c.p.forEach(q=>{if(q[0]!=='g')return;if(/^(Return)$/.test(q[1]))return;
+    if(FIXCK[c.k]){q[4]=FIXCK[c.k];if(q[3]==='BLK'||q[3]==='—')q[3]='BK'}
+    const G=gOf(c,String(q[4]||''));if(!G)return;
+    const key='gp'+G;let card=cards[G];
+    if(!card){card=cards[G]={k:key+'_'+(zones.indexOf(arr)),gnd:G,n:G+' ground point',s:GLOC[G],c:[1],p:[]};card.id=letter(li++);card.grp=c.grp;byKey[card.k]=card}
+    const lk=card.k+'_'+c.k+'_'+card.p.length;
+    card.p.push(['L',`${c.n} ${q[1].toLowerCase()} (cav ${q[6]||'—'})`,lk,q[3],q[4],'g']);
+    q[0]='L';q[1]=`${q[1]} → ${G}`;q[2]=lk;q[5]='g'})});
+  /* ground point cards sit at the bottom of their column, like the bolt they stand for */
+  Object.values(cards).sort((a,b)=>a.gnd<b.gnd?-1:1).forEach(cd=>{cd.c=[cd.p.length];cd.cnt=cd.p.length+' ring terminal'+(cd.p.length>1?'s':'')+' on one bolt';arr.push(cd)})})}
 /* ===== harness-to-harness plugs placed in the wire path: the part's pin runs into the plug cavity, and out again to where it goes ===== */
 {const VIA=[
  ['C102','ebcm','EBCM side',[['2087','B1'],['1763','B2'],['1764','B3'],['5353','B4'],['1765','B4'],['2088','B5'],['715','B6'],['716','B7'],['2206','C11']]],
