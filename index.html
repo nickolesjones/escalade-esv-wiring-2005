@@ -51,6 +51,27 @@ h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:30px}
 }
 @media (max-width:760px){.chip .sw{width:18px}}
 </style>
+
+
+<title>2005 Escalade Wiring Diagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: shop-floor service manual, plain and exact.
+   IDEA: one giant GM schematic sheet laid on a grey bench mat, fuse boxes across the top.
+   PICTURE: the whole truck: four real fuse boxes feeding every system, numbered wires, lettered parts.
+   COLOUR and TYPE: grey board so black and white wires both read; Barlow / Barlow Condensed.
+   LAYOUT: controls, pan/zoom sheet, then wire table, fuse boxes, components, connector end views. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#121417);--ink:light-dark(#15171a,#e7e9ec);--mut:light-dark(#5b616a,#9aa1ab);--line:light-dark(#d5d9de,#2a2e34);--card:light-dark(#fff,#1a1d21);--acc:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:30px}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><style>#dg{transform-origin:0 0}#dg{will-change:transform}</style>
 </head><body>
 
 <style>
@@ -86,11 +107,11 @@ h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:30px}
 .nm{font-size:13px;font-weight:700;fill:#111}.sb{font-size:10px;fill:#3e434a}.tg{font-size:10px;font-weight:600;fill:#1a1c1f}.rf{font-size:10.5px;font-weight:700;fill:#111}
 .bn text{font-size:9.5px;font-weight:700;fill:#111}
 .w{cursor:pointer}.w.off{display:none}
-#dg.sel .w:not(.on){opacity:.08}#dg.sel .w.on .core{stroke-width:3}
-#dg.selc .cp:not(.on){opacity:.35}
-#dg.sel .w.on .core{stroke-dasharray:9 5;animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}#dg .fz{cursor:pointer}#dg.gmc .w .core{stroke-width:2.6}
-#dg.sel .cp:not(.on){opacity:.22}#dg.sel .fz:not(.on){opacity:.15}
-#dg.sel .fz.on{filter:drop-shadow(0 0 4px #ffe14d) drop-shadow(0 0 2px #ffe14d)}
+#dg.sel .w.on .core{stroke-width:3}
+
+#dg.sel .w.on .core{stroke-dasharray:9 5}@keyframes flow{to{stroke-dashoffset:-28}}#dg .fz{cursor:pointer}#dg.gmc .w .core{stroke-width:2.6}
+
+#dg .fz.on circle{stroke:#ffe14d;stroke-width:2.4}
 #dg.sel .cp.dev>rect:first-child{stroke:#ffd000;stroke-width:5}
 #dg.sel .w.cur .core{stroke-width:4.4}#dg.sel .w.on .bn circle{fill:#ffe14d}
 #wt tbody tr.rel{background:light-dark(#fff8dd,#2c2712)}
@@ -1455,7 +1476,7 @@ function drawComp(c){const mir=c.mir;const SC=sigCols(c);const L=c.x,R=c.x+c.w;c
  /* wire runs with a small hop where one wire has to cross another, so none sit on top of each other */
  HV.forEach(h=>{const lo=Math.min(h.edge,h.Xo),hi=Math.max(h.edge,h.Xo);const xs=HV.filter(o=>o!==h&&o.Xo>lo+1&&o.Xo<hi-1&&o.y>h.y+1).map(o=>o.Xo).sort((u,v)=>h.edge<h.Xo?u-v:v-u);
   let d=`M${h.edge},${h.y}`;const dir=h.Xo>h.edge?1:-1;xs.forEach(X=>{d+=` L${X-dir*4},${h.y} A4 4 0 0 ${dir>0?1:0} ${X+dir*4},${h.y}`});d+=` L${h.Xo},${h.y} L${h.Xo},${fb+2}`;
-  leads.push(`<path${gmAttr(h.p[3])} d="${d}" fill="none" stroke="${h.lc}" stroke-width="1.5"${h.t==='s'?' style="filter:drop-shadow(0 0 .6px #000)"':''}/>`)});
+  leads.push((h.t==='s'?`<path d="${d}" fill="none" stroke="#1b1d20" stroke-width="2.6"/>`:'')+`<path${gmAttr(h.p[3])} d="${d}" fill="none" stroke="${h.lc}" stroke-width="1.5"/>`)});
  s+=leads.filter(Boolean).join('')+`<g transform="translate(${ox},${oy}) scale(${k})">${T.svg}</g>`+plugDetail(c,T,ox,oy,k)+terms.join('')+onf.join('')+labs.join('');
  if(c.k==='dlc')T.cav.forEach((q,i)=>{s+=`<text x="${ox+q[0]*k}" y="${oy+q[1]*k+(i<8?-7*k:9*k)}" font-size="${6.5}" font-weight="700" fill="#cfd3d8" text-anchor="middle">${i+1}</text>`});
  return s+'</g>'}
@@ -1644,34 +1665,45 @@ const svg=document.getElementById('dg');svg.innerHTML=DEFS.replace('</defs>',DEF
 
 /* ================= PAN / ZOOM ================= */
 let vb={x:0,y:0,w:SHEETW,h:SHEETH};
-const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-const fit=()=>{const r=svg.getBoundingClientRect(),ar=r.width/r.height,sa=SHEETW/SHEETH;if(ar>sa){vb.h=SHEETH;vb.w=SHEETH*ar;vb.x=-(vb.w-SHEETW)/2;vb.y=0}else{vb.w=SHEETW;vb.h=SHEETW/ar;vb.x=0;vb.y=-(vb.h-SHEETH)/2}setVB()};
-const zoomAt=(f,cx,cy)=>{const nw=Math.min(Math.max(vb.w*f,160),SHEETW*2.5);const k=nw/vb.w;vb.x=cx-(cx-vb.x)*k;vb.y=cy-(cy-vb.y)*k;vb.h*=k;vb.w=nw;setVB()};
-const toSvg=(e)=>{const r=svg.getBoundingClientRect();return [vb.x+(e.clientX-r.left)/r.width*vb.w,vb.y+(e.clientY-r.top)/r.height*vb.h]};
+/* fast camera: while dragging or zooming, the already-drawn sheet is moved as one picture (GPU),
+   and the full redraw happens once the gesture pauses */
+const host=svg.parentElement;let vb0={...vb},liveT=0,lastCommit=0;
+const hostR=()=>host.getBoundingClientRect();
+const commitVB=()=>{clearTimeout(liveT);liveT=0;vb0={...vb};svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);svg.style.transform='';svg.classList.remove('live');lastCommit=performance.now()};
+const setVB=commitVB;
+const liveVB=()=>{const r=hostR();const s=vb0.w/vb.w;const tx=(vb0.x-vb.x)/vb.w*r.width,ty=(vb0.y-vb.y)/vb.h*r.height;
+ svg.classList.add('live');svg.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+ clearTimeout(liveT);
+ /* redraw now and then during a long drag so the edges fill in, and always once the motion stops */
+ if(performance.now()-lastCommit>450&&(Math.abs(tx)>r.width*.35||Math.abs(ty)>r.height*.35||s>1.8||s<.55))commitVB();
+ else liveT=setTimeout(commitVB,140)};
+const fit=()=>{const r=hostR(),ar=r.width/r.height,sa=SHEETW/SHEETH;if(ar>sa){vb.h=SHEETH;vb.w=SHEETH*ar;vb.x=-(vb.w-SHEETW)/2;vb.y=0}else{vb.w=SHEETW;vb.h=SHEETW/ar;vb.x=0;vb.y=-(vb.h-SHEETH)/2}setVB()};
+const zoomAt=(f,cx,cy,live)=>{const nw=Math.min(Math.max(vb.w*f,160),SHEETW*2.5);const k=nw/vb.w;vb.x=cx-(cx-vb.x)*k;vb.y=cy-(cy-vb.y)*k;vb.h*=k;vb.w=nw;live?liveVB():setVB()};
+const toSvg=(e)=>{const r=hostR();return [vb.x+(e.clientX-r.left)/r.width*vb.w,vb.y+(e.clientY-r.top)/r.height*vb.h]};
 /* camera: scroll wheel zooms at the cursor; left-button drag only pans; two-finger pinch only on touch screens */
 let drag=null,moved=0;const touches=new Map();let pinch=null;
-const endDrag=()=>{drag=null;svg.classList.remove('drag')};
-svg.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=toSvg(e);const d=e.deltaMode===1?e.deltaY*33:e.deltaY;zoomAt(Math.exp(Math.max(-1,Math.min(1,d*0.0016))),x,y)},{passive:false});
+const endDrag=()=>{drag=null;svg.classList.remove('drag');if(liveT)commitVB()};
+svg.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=toSvg(e);const d=e.deltaMode===1?e.deltaY*33:e.deltaY;zoomAt(Math.exp(Math.max(-1,Math.min(1,d*0.0016))),x,y,true)},{passive:false});
 svg.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch'){touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2){const [a,b]=[...touches.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])};drag=null;return}}
  else if(e.button!==0)return;
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=0;svg.classList.add('drag')});
 svg.addEventListener('pointermove',e=>{
  if(e.pointerType==='touch'&&touches.has(e.pointerId)){touches.set(e.pointerId,[e.clientX,e.clientY]);
-  if(touches.size===2&&pinch){const [a,b]=[...touches.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>0&&pinch.d>0){const r=svg.getBoundingClientRect();const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;zoomAt(pinch.d/d,vb.x+(mx-r.left)/r.width*vb.w,vb.y+(my-r.top)/r.height*vb.h)}pinch.d=d;moved=9;return}}
+  if(touches.size===2&&pinch){const [a,b]=[...touches.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>0&&pinch.d>0){const r=hostR();const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;zoomAt(pinch.d/d,vb.x+(mx-r.left)/r.width*vb.w,vb.y+(my-r.top)/r.height*vb.h,true)}pinch.d=d;moved=9;return}}
  if(!drag||e.pointerId!==drag.id)return;
  if(e.pointerType==='mouse'&&!(e.buttons&1)){endDrag();return}
- const r=svg.getBoundingClientRect();const dx=(e.clientX-drag.x)/r.width*vb.w,dy=(e.clientY-drag.y)/r.height*vb.h;
+ const r=hostR();const dx=(e.clientX-drag.x)/r.width*vb.w,dy=(e.clientY-drag.y)/r.height*vb.h;
  moved=Math.max(moved,Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y));
  if(moved>6&&!svg.hasPointerCapture(e.pointerId))try{svg.setPointerCapture(e.pointerId)}catch(_){}
- vb.x=drag.vx-dx;vb.y=drag.vy-dy;setVB()});
+ vb.x=drag.vx-dx;vb.y=drag.vy-dy;liveVB()});
 const up=e=>{touches.delete(e.pointerId);if(touches.size<2)pinch=null;if(drag&&e.pointerId===drag.id)endDrag()};
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);window.addEventListener('pointerup',up);window.addEventListener('blur',()=>{touches.clear();pinch=null;endDrag()});
 document.getElementById('zi').onclick=()=>zoomAt(1/1.5,vb.x+vb.w/2,vb.y+vb.h/2);
 document.getElementById('zo').onclick=()=>zoomAt(1.5,vb.x+vb.w/2,vb.y+vb.h/2);
 document.getElementById('zf').onclick=fit;
-let fitted=0;const ro=new ResizeObserver(()=>{const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;if(!fitted){fit();fitted=1}else{vb.h=vb.w*r.height/r.width;setVB()}});ro.observe(svg);
-const focusPt=(x,y,w=1400)=>{const r=svg.getBoundingClientRect();vb.w=w;vb.h=w*r.height/r.width;vb.x=x-vb.w/2;vb.y=y-vb.h/2;setVB()};
+let fitted=0;const ro=new ResizeObserver(()=>{const r=hostR();if(!r.width||!r.height)return;if(!fitted){fit();fitted=1}else{vb.h=vb.w*r.height/r.width;setVB()}});ro.observe(host);
+const focusPt=(x,y,w=1400)=>{const r=hostR();vb.w=w;vb.h=w*r.height/r.width;vb.x=x-vb.w/2;vb.y=y-vb.h/2;setVB()};
 
 /* ================= SELECT ================= */
 const tb=document.querySelector('#wt tbody');
@@ -1680,27 +1712,40 @@ const BLOCKS=new Set(TOP.map(c=>c.id));
 const ids=w=>{const out=[];[w.from,w.to].forEach(t=>{const m=String(t).match(/^([A-Z]{1,2}) /);if(m)out.push(m[1])});return out};
 W.forEach(w=>w.ids=ids(w));
 const devOf=w=>w.ids.find(i=>!BLOCKS.has(i)&&i!==pcm.id)||w.ids.find(i=>!BLOCKS.has(i))||null;
-const info=document.getElementById('selinfo');
+const info=document.getElementById('selinfo');let rowsLit=[],ROWS=null;const rowOf=n=>{if(!ROWS){ROWS=new Map();tb.querySelectorAll('tr[data-n]').forEach(r=>ROWS.set(+r.dataset.n,r))}return ROWS.get(n)};
+/* highlight layer: a veil dims the whole sheet in one paint, and the picked wires, parts and fuses are shown above it */
+let HL=null,litEls=[];
+const hlInit=()=>{if(HL)return;let i=0;svg.querySelectorAll('.w').forEach(e=>e.id='hw'+e.dataset.n);svg.querySelectorAll('.cp').forEach(e=>e.id||(e.id='hc'+(i++)));svg.querySelectorAll('.fz').forEach(e=>e.id='hf'+(i++));
+ const NS='http://www.w3.org/2000/svg';const veil=document.createElementNS(NS,'rect');veil.setAttribute('x',-1e5);veil.setAttribute('y',-1e5);veil.setAttribute('width',2e5);veil.setAttribute('height',2e5);veil.setAttribute('fill','rgb(143,150,158)');veil.setAttribute('opacity','.8');veil.setAttribute('pointer-events','none');veil.style.display='none';
+ const top=document.createElementNS(NS,'g');top.setAttribute('pointer-events','none');svg.append(veil,top);HL={veil,top}};
+const hlShow=(els,dimC)=>{hlInit();litEls.forEach(e=>e.classList.remove('on','cur','dev'));litEls=els;
+ if(!els.length){HL.veil.style.display='none';HL.top.innerHTML='';return}
+ HL.veil.setAttribute('opacity',dimC?'.55':'.8');HL.veil.style.display='';
+ /* parts first, then wires, then fuse marks, so wires sit on top of the boxes like on the sheet */
+ const ord=e=>e.classList.contains('cp')?0:e.classList.contains('w')?1:2;
+ HL.top.innerHTML=[...els].sort((a,b)=>ord(a)-ord(b)).map(e=>`<use href="#${e.id}"/>`).join('')};
 const pick=(n,center)=>{cur=cur===n&&!center?0:n;svg.classList.toggle('sel',!!cur);svg.classList.remove('selc');
  const setW=new Set(),setC=new Set(),setF=new Set();let dv=null;
  if(cur){const w0=W[cur-1];dv=devOf(w0);
   const ws=dv?W.filter(w=>w.ids.includes(dv)):[w0];if(!ws.includes(w0))ws.push(w0);
   ws.forEach(w=>{setW.add(w.n);w.ids.forEach(i=>setC.add(i));if(w.src){setF.add(w.src);setC.add(byKey[w.src[0]].id)}})}
- svg.querySelectorAll('.w').forEach(e=>e.classList.toggle('on',setW.has(+e.dataset.n)));
- svg.querySelectorAll('.cp').forEach(e=>{e.classList.toggle('on',setC.has(e.dataset.c));e.classList.toggle('dev',e.dataset.c===dv)});
- svg.querySelectorAll('.fz').forEach(e=>e.classList.toggle('on',setF.has(e.dataset.f)));
- svg.querySelectorAll('.w.cur').forEach(e=>e.classList.remove('cur'));if(cur)svg.querySelector(`.w[data-n="${cur}"]`)?.classList.add('cur');
- tb.querySelectorAll('tr').forEach(e=>{e.classList.toggle('on',+e.dataset.n===cur);e.classList.toggle('rel',cur&&setW.has(+e.dataset.n)&&+e.dataset.n!==cur)});
+ hlInit();const els=[];setW.forEach(n=>{const e=document.getElementById('hw'+n);if(e)els.push(e)});
+ if(setC.size)svg.querySelectorAll('.cp').forEach(e=>{if(setC.has(e.dataset.c))els.push(e)});
+ if(setF.size)svg.querySelectorAll('.fz').forEach(e=>{if(setF.has(e.dataset.f))els.push(e)});
+ hlShow(els);els.forEach(e=>{e.classList.add('on');if(e.classList.contains('cp')&&e.dataset.c===dv)e.classList.add('dev')});
+ if(cur)document.getElementById('hw'+cur)?.classList.add('cur');
+ rowsLit.forEach(e=>e.classList.remove('on','rel'));rowsLit=[];if(cur)setW.forEach(n=>{const r=rowOf(n);if(r){r.classList.add(n===cur?'on':'rel');rowsLit.push(r)}});
  if(cur){const d=dv&&allC.find(c=>c.id===dv);const fz=[...setF].map(k=>srcName(k).split(' · ').slice(-1)[0]).join(', ');info.hidden=false;info.textContent=`Wire ${cur}${d?` · ${d.id} ${d.n}: ${setW.size} wires`:''}${fz?` · fed or switched by ${fz}`:''} · click empty space to clear`}else info.hidden=true;};
 const pickFuse=key=>{cur=0;svg.classList.add('sel');svg.classList.remove('selc');const ws=W.filter(w=>w.src===key);const setW=new Set(ws.map(w=>w.n)),setC=new Set();ws.forEach(w=>w.ids.forEach(i=>setC.add(i)));
- svg.querySelectorAll('.w').forEach(e=>{e.classList.toggle('on',setW.has(+e.dataset.n));e.classList.remove('cur')});svg.querySelectorAll('.cp').forEach(e=>{e.classList.toggle('on',setC.has(e.dataset.c));e.classList.remove('dev')});
- svg.querySelectorAll('.fz').forEach(e=>e.classList.toggle('on',e.dataset.f===key));tb.querySelectorAll('tr').forEach(e=>{e.classList.remove('on');e.classList.toggle('rel',setW.has(+e.dataset.n))});
+ hlInit();const els=[];setW.forEach(n=>{const e=document.getElementById('hw'+n);if(e)els.push(e)});svg.querySelectorAll('.cp').forEach(e=>{if(setC.has(e.dataset.c))els.push(e)});svg.querySelectorAll('.fz').forEach(e=>{if(e.dataset.f===key)els.push(e)});
+ hlShow(els);els.forEach(e=>e.classList.add('on'));
+ rowsLit.forEach(e=>e.classList.remove('on','rel'));rowsLit=[];setW.forEach(n=>{const r=rowOf(n);if(r){r.classList.add('rel');rowsLit.push(r)}});
  const devs=[...new Set(ws.map(w=>{const d=devOf(w);const c=d&&allC.find(c=>c.id===d);return c?c.id+' '+c.n:null}).filter(Boolean))];
  info.hidden=false;info.textContent=ws.length?`${srcName(key)} feeds ${ws.length} wire${ws.length>1?'s':''} → ${devs.join(', ')} · the lit lines run from the fuse to each part · click one to follow it`:`${srcName(key)}: no wire on this sheet · click empty space to clear`};
-const clearSel=()=>{cur=0;svg.classList.remove('sel','selc');svg.querySelectorAll('.on,.cur,.dev').forEach(e=>e.classList.remove('on','cur','dev'));tb.querySelectorAll('tr.on,tr.rel').forEach(e=>e.classList.remove('on','rel'));info.hidden=true};
+const clearSel=()=>{cur=0;svg.classList.remove('sel','selc');hlShow([]);rowsLit.forEach(e=>e.classList.remove('on','rel'));rowsLit=[];info.hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')clearSel()});
 svg.addEventListener('click',e=>{if(moved>6)return;const fz=e.target.closest('.fz');if(fz&&!e.target.closest('.w')){pickFuse(fz.dataset.f);return}const w=e.target.closest('.w');if(w){pick(+w.dataset.n);const r=tb.querySelector(`tr[data-n="${w.dataset.n}"]`);if(r&&cur)r.scrollIntoView({block:'nearest'})}else clearSel()});
-const focusComp=id=>{const el=svg.querySelector(`.cp[data-c="${id}"]`);if(!el)return;const bb=el.getBBox();svg.classList.remove('sel');svg.classList.add('selc');svg.querySelectorAll('.cp').forEach(e=>e.classList.toggle('on',e===el));document.getElementById('board').scrollIntoView({behavior:'smooth',block:'start'})};
+const focusComp=id=>{const el=svg.querySelector(`.cp[data-c="${id}"]`);if(!el)return;const bb=el.getBBox();svg.classList.remove('sel');svg.classList.add('selc');hlShow([el],true);el.classList.add('on');document.getElementById('board').scrollIntoView({behavior:'smooth',block:'start'})};
 
 /* ================= WIRE COLOUR MODE: sheet colours or original GM colours (base + stripe) ================= */
 const setColMode=gm=>{svg.classList.toggle('gmc',gm);svg.querySelectorAll('.strp').forEach(e=>e.remove());
